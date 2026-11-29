@@ -8,6 +8,8 @@ import Soup from 'gi://Soup?version=3.0';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 import {applyToWindow as applySedge} from './sedge/sedge.js';
+import {themeGroup, themeWindow} from './sedge/theme-picker.js';
+import {GSettingsStore} from './sedge/themes.js';
 
 import {DOCK_SCHEMA, applyValues, dockValues, readTyped, sanitize, snapshot} from './model.js';
 import {BUILTIN_PRESETS} from './presets.js';
@@ -841,11 +843,20 @@ export default class ShorePreferences extends ExtensionPreferences {
         const settings = this.getSettings();
         window.set_default_size(800, 920);
 
+        // The theme colors this settings window only. The dock keeps the look
+        // its preset and the Look page give it.
+        const store = new GSettingsStore(settings);
+        themeWindow(window, store, 'shore');
+        const presets = presetsPage(window, settings);
+        presets.add(themeGroup(store, {
+            description: 'Colors for this settings window. The dock keeps its own look from its preset and the Look page.',
+        }));
+
         // One view for the whole window, so the preview can stay in place
         // above the pages while they scroll.
         const stack = new Adw.ViewStack({vexpand: true});
         const pages = [
-            ['presets', presetsPage(window, settings)],
+            ['presets', presets],
             ['layout', layoutPage(settings)],
             ['look', lookPage(settings)],
             ['icons', itemsPage(window, settings, this.path)],
@@ -868,6 +879,7 @@ export default class ShorePreferences extends ExtensionPreferences {
         toastOverlay = new Adw.ToastOverlay({child: view});
         window.connect('close-request', () => {
             toastOverlay = null;
+            store.destroy();
             return false;
         });
         // The Extensions app insists on at least one page of its own kind,

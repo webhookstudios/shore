@@ -360,5 +360,19 @@
       <range min="0.05" max="1.0"/>
       <summary>Seconds the hide and reveal animation lasts</summary>
     </key>
+
+    <!-- Theme of the settings window (the shared Sedge picker). The dock keeps its own look. -->
+    <key name="theme" type="s">
+      <default><![CDATA['sedge']]></default>
+      <summary>Color theme of the settings window</summary>
+    </key>
+    <key name="scheme" type="s">
+      <default><![CDATA['system']]></default>
+      <summary>Light, dark or system, for the Sedge theme</summary>
+    </key>
+    <key name="accent" type="s">
+      <default><![CDATA['']]></default>
+      <summary>Accent color, or empty for the theme's own</summary>
+    </key>
   </schema>
 </schemalist>

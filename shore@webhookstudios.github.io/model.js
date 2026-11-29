@@ -5,9 +5,13 @@ import GLib from 'gi://GLib';
 
 export const DOCK_SCHEMA = 'org.gnome.shell.extensions.dash-to-dock';
 
+// The theme of the settings window (the shared Sedge picker). It never
+// changes the dock, so the shell ignores it.
+export const WINDOW_THEME_KEYS = ['theme', 'scheme', 'accent'];
+
 // Settings that are not part of a design, so presets never touch them.
 export const GENERAL_KEYS = ['enabled', 'hidden', 'toggle-shortcut', 'current-preset', 'user-presets',
-    'weather-place', 'weather-lat', 'weather-lon'];
+    'weather-place', 'weather-lat', 'weather-lon', ...WINDOW_THEME_KEYS];
 
 // Turns our settings into the Ubuntu dock's settings. `v(key)` reads one of ours.
 export function dockValues(v) {

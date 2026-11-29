@@ -10,7 +10,7 @@ import St from 'gi://St';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {DOCK_SCHEMA, dockValues, readTyped, setTyped} from './model.js';
+import {DOCK_SCHEMA, WINDOW_THEME_KEYS, dockValues, readTyped, setTyped} from './model.js';
 import {buildCss} from './css.js';
 import {Stats} from './widgets.js';
 
@@ -572,7 +572,10 @@ export default class ShoreExtension extends Extension {
         if (!this._dockSettings)
             console.warn('Shore: the Ubuntu dock settings were not found, only the stylesheet is applied.');
 
-        this._settingsId = this._settings.connect('changed', () => this._queue());
+        this._settingsId = this._settings.connect('changed', (_s, key) => {
+            if (!WINDOW_THEME_KEYS.includes(key))   // the settings window's theme leaves the dock alone
+                this._queue();
+        });
         this._uiId = Main.uiGroup.connect('child-added', (_group, child) => this._adopt(child));
 
         Main.wm.addKeybinding('toggle-shortcut', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
