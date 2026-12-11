@@ -1,14 +1,13 @@
-# Shore 1.2.0
+# Shore 1.2.1
 
-Shore now has a theme picker. Everything else works as before.
+A new look for the icon. Everything else works exactly as before.
 
-- Settings has a theme picker at the end of Presets: twelve color themes, light, dark or system for the Sedge theme, and ten accent colors.
-- It colors the settings window. The dock keeps the look its preset gives it, and presets never change the theme.
+- The app icon has a warm gold touch, matching the newer apps in the family.
 
 Install:
 
 ```bash
-sudo apt install ./shore_1.2.0_all.deb
+sudo apt install ./shore_1.2.1_all.deb
 ```
 
 Log out and back in after installing, so GNOME loads the new version.
