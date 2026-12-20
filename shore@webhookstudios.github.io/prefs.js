@@ -9,7 +9,7 @@ import Soup from 'gi://Soup?version=3.0';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 import {applyToWindow as applySedge} from './sedge/sedge.js';
 import {themeGroup, themeWindow} from './sedge/theme-picker.js';
-import {GSettingsStore} from './sedge/themes.js';
+import {GSettingsStore, SharedStore} from './sedge/themes.js';
 
 import {DOCK_SCHEMA, applyValues, dockValues, readTyped, sanitize, snapshot} from './model.js';
 import {BUILTIN_PRESETS} from './presets.js';
@@ -845,7 +845,7 @@ export default class ShorePreferences extends ExtensionPreferences {
 
         // The theme colors this settings window only. The dock keeps the look
         // its preset and the Look page give it.
-        const store = new GSettingsStore(settings);
+        const store = new SharedStore('io.github.webhookstudios.Shore', 'Shore', new GSettingsStore(settings));
         themeWindow(window, store, 'shore');
         const presets = presetsPage(window, settings);
         presets.add(themeGroup(store, {
